@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndustriaTech | Automatización Industrial y Software a la Medida</title>
+<meta name="description" content="Automatización de procesos industriales, PLC, tableros eléctricos, sensores y desarrollo de software a la medida para la Industria 4.0.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50: '#eef7ff',
+            100: '#d9edff',
+            200: '#bce0ff',
+            300: '#8ecdff',
+            400: '#59b1ff',
+            500: '#3391ff',
+            600: '#1c6ff2',
+            700: '#1758d6',
+            800: '#1a49ac',
+            900: '#1b3f88',
+            950: '#152a5c',
+          },
+          accent: {
+            500: '#ff8a1e',
+            600: '#f26f00',
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  .mitsubishi-diamond {
+    width: 13px;
+    height: 13px;
+    background: #E60012;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+  .hero-bg {
+    background-image: linear-gradient(rgba(8,15,35,0.82), rgba(8,15,35,0.88)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- NAVBAR -->
+<header class="fixed top-0 inset-x-0 z-50 bg-slate-950/90 backdrop-blur border-b border-white/10">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-18 py-3">
+    <a href="#home" class="flex items-center gap-2 text-white font-extrabold text-xl tracking-tight">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 7h10v10H7z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10 10h4v4h-4z" />
+      </svg>
+      Industria<span class="text-brand-400">Tech</span>
+    </a>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <div class="relative" id="lang-switcher-mobile-wrap">
+        <button id="lang-btn-mobile" class="flex items-center gap-1 text-slate-200 hover:text-white text-xs font-semibold px-2.5 py-2 rounded-lg border border-white/10">
+          <span id="lang-current-mobile">ES</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </button>
+      </div>
+      <button id="menu-btn" class="text-white" aria-label="Abrir menú">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-200">
+      <li><a href="#home" data-i18n="nav_home" class="hover:text-brand-400 transition-colors">Home</a></li>
+      <li><a href="#nosotros" data-i18n="nav_nosotros" class="hover:text-brand-400 transition-colors">Nosotros</a></li>
+      <li><a href="#sectores" data-i18n="nav_sectores" class="hover:text-brand-400 transition-colors">Sectores</a></li>
+      <li><a href="#contacto" data-i18n="nav_contacto" class="inline-block bg-accent-500 hover:bg-accent-600 text-white px-5 py-2.5 rounded-lg transition-colors">Contáctanos</a></li>
+      <li class="relative" id="lang-switcher">
+        <button id="lang-btn" class="flex items-center gap-1.5 text-slate-200 hover:text-white text-sm font-semibold px-3 py-2 rounded-lg border border-white/10 hover:border-white/30 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" d="M3 12h18M12 3a14 14 0 010 18 14 14 0 010-18z" /></svg>
+          <span id="lang-current">ES</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </button>
+        <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-44 bg-slate-900 border border-white/10 rounded-lg shadow-xl overflow-hidden z-50">
+          <button data-lang="es" class="lang-option w-full text-left px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 flex items-center gap-2">🇪🇸 Español</button>
+          <button data-lang="en" class="lang-option w-full text-left px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 flex items-center gap-2">🇬🇧 English</button>
+          <button data-lang="ja" class="lang-option w-full text-left px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 flex items-center gap-2">🇯🇵 日本語</button>
+          <button data-lang="ko" class="lang-option w-full text-left px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 flex items-center gap-2">🇰🇷 한국어</button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- mobile menu -->
+  <ul id="mobile-menu" class="hidden md:hidden flex-col gap-1 bg-slate-950 text-slate-200 px-6 pb-4 font-semibold text-sm">
+    <li><a href="#home" data-i18n="nav_home" class="block py-2 hover:text-brand-400">Home</a></li>
+    <li><a href="#nosotros" data-i18n="nav_nosotros" class="block py-2 hover:text-brand-400">Nosotros</a></li>
+    <li><a href="#sectores" data-i18n="nav_sectores" class="block py-2 hover:text-brand-400">Sectores</a></li>
+    <li><a href="#contacto" data-i18n="nav_contacto" class="block py-2 hover:text-brand-400">Contáctanos</a></li>
+  </ul>
+  <div id="lang-dropdown-mobile" class="hidden md:hidden flex-col bg-slate-950 border-t border-white/10 px-6 py-2">
+    <button data-lang="es" class="lang-option w-full text-left px-2 py-2.5 text-sm text-slate-200 hover:bg-white/10 rounded flex items-center gap-2">🇪🇸 Español</button>
+    <button data-lang="en" class="lang-option w-full text-left px-2 py-2.5 text-sm text-slate-200 hover:bg-white/10 rounded flex items-center gap-2">🇬🇧 English</button>
+    <button data-lang="ja" class="lang-option w-full text-left px-2 py-2.5 text-sm text-slate-200 hover:bg-white/10 rounded flex items-center gap-2">🇯🇵 日本語</button>
+    <button data-lang="ko" class="lang-option w-full text-left px-2 py-2.5 text-sm text-slate-200 hover:bg-white/10 rounded flex items-center gap-2">🇰🇷 한국어</button>
+  </div>
+</header>
+
+<!-- HOME / HERO -->
+<section id="home" class="hero-bg pt-40 pb-28 md:pt-52 md:pb-36 text-white">
+  <div class="max-w-5xl mx-auto px-6 lg:px-8 text-center">
+    <span data-i18n="hero_badge" class="inline-block mb-6 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-brand-300 text-xs font-semibold tracking-wide uppercase">Automatización · PLC · Software Industrial</span>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
+      <span data-i18n="hero_title_1">Transformamos la Ingeniería Industrial con</span>
+      <span data-i18n="hero_title_2" class="text-brand-400">Soluciones Digitales de Vanguardia</span>
+    </h1>
+    <p data-i18n="hero_subtitle_bold" class="mt-6 text-lg md:text-xl font-semibold text-slate-200">
+      Del PLC al Cloud: Control, Eficiencia y Desarrollo de Software para la Industria 4.0.
+    </p>
+    <p data-i18n="hero_subtitle_normal" class="mt-3 text-base md:text-lg text-slate-300">
+      Trabajamos con la industria manufacturera, logística y más...
+    </p>
+    <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#contacto" data-i18n="hero_cta_primary" class="bg-accent-500 hover:bg-accent-600 text-white font-semibold px-8 py-3.5 rounded-lg transition-colors shadow-lg shadow-accent-500/20">Solicita una Cotización</a>
+      <a href="#nosotros" data-i18n="hero_cta_secondary" class="border border-white/30 hover:bg-white/10 text-white font-semibold px-8 py-3.5 rounded-lg transition-colors">Conócenos</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="py-20 md:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span data-i18n="services_label" class="text-accent-600 font-semibold tracking-wide uppercase text-sm">Nuestros Servicios</span>
+      <h2 data-i18n="services_title" class="mt-3 text-3xl md:text-4xl font-extrabold text-slate-900">Soluciones integrales para tu operación</h2>
+      <p data-i18n="services_subtitle" class="mt-4 text-slate-600">Integramos hardware y software para llevar tus procesos a la Industria 4.0.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Card 1 -->
+      <div class="group rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all bg-slate-50 overflow-hidden">
+        <div class="relative h-40 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-700 to-brand-950 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 7h10v10H7z" /><path stroke-linecap="round" stroke-linejoin="round" d="M10 10h4v4h-4z" /></svg>
+          </div>
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" onerror="this.style.display='none'" alt="Soluciones Industriales y PLC" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 h-12 w-12 rounded-xl bg-brand-600 flex items-center justify-center shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 7h10v10H7z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 10h4v4h-4z" />
+            </svg>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 data-i18n="service1_title" class="text-lg font-bold text-slate-900">Soluciones Industriales y PLC</h3>
+          <p data-i18n="service1_desc" class="mt-3 text-slate-600 text-sm leading-relaxed">Programación de PLC, diseño y construcción de tableros eléctricos de control y fuerza, bajo normativa y estándares de seguridad.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="group rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all bg-slate-50 overflow-hidden">
+        <div class="relative h-40 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-700 to-brand-950 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          </div>
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80" onerror="this.style.display='none'" alt="Software a la Medida" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 h-12 w-12 rounded-xl bg-brand-600 flex items-center justify-center shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 data-i18n="service2_title" class="text-lg font-bold text-slate-900">Software a la Medida</h3>
+          <p data-i18n="service2_desc" class="mt-3 text-slate-600 text-sm leading-relaxed">Diseño y desarrollo de sistemas web, SCADA, dashboards y plataformas de monitoreo adaptadas a tus procesos.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="group rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all bg-slate-50 overflow-hidden">
+        <div class="relative h-40 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-700 to-brand-950 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="7" y="2" width="10" height="20" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" d="M11 18h2" /></svg>
+          </div>
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80" onerror="this.style.display='none'" alt="Apps Android & iOS" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 h-12 w-12 rounded-xl bg-brand-600 flex items-center justify-center shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="7" y="2" width="10" height="20" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path stroke-linecap="round" d="M11 18h2" />
+            </svg>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 data-i18n="service3_title" class="text-lg font-bold text-slate-900">Apps Android & iOS</h3>
+          <p data-i18n="service3_desc" class="mt-3 text-slate-600 text-sm leading-relaxed">Aplicaciones móviles nativas e híbridas para supervisión remota, control de planta y trazabilidad en tiempo real.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="group rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all bg-slate-50 overflow-hidden">
+        <div class="relative h-40 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-700 to-brand-950 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="3" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" /></svg>
+          </div>
+          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80" onerror="this.style.display='none'" alt="Sensores y Actuadores" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 h-12 w-12 rounded-xl bg-brand-600 flex items-center justify-center shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+            </svg>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 data-i18n="service4_title" class="text-lg font-bold text-slate-900">Sensores y Actuadores</h3>
+          <p data-i18n="service4_desc" class="mt-3 text-slate-600 text-sm leading-relaxed">Instalación, calibración e integración de sensores, actuadores y variadores de frecuencia para automatizar tu línea.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="group rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all bg-slate-50 overflow-hidden">
+        <div class="relative h-40 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-700 to-brand-950 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01" /></svg>
+          </div>
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" onerror="this.style.display='none'" alt="IoT & Conectividad" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 h-12 w-12 rounded-xl bg-brand-600 flex items-center justify-center shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01" />
+            </svg>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 data-i18n="service5_title" class="text-lg font-bold text-slate-900">IoT & Conectividad</h3>
+          <p data-i18n="service5_desc" class="mt-3 text-slate-600 text-sm leading-relaxed">Conectamos tu planta al Cloud: adquisición de datos en tiempo real, alertas y análisis remoto desde cualquier lugar.</p>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="group rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all bg-slate-50 overflow-hidden">
+        <div class="relative h-40 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-700 to-brand-950 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" onerror="this.style.display='none'" alt="Mantenimiento y Soporte" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 h-12 w-12 rounded-xl bg-brand-600 flex items-center justify-center shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 data-i18n="service6_title" class="text-lg font-bold text-slate-900">Mantenimiento y Soporte</h3>
+          <p data-i18n="service6_desc" class="mt-3 text-slate-600 text-sm leading-relaxed">Servicio preventivo y correctivo de sistemas de control, garantizando continuidad operativa de tu planta.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="py-20 md:py-28 bg-slate-950 text-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span data-i18n="nosotros_label" class="text-brand-400 font-semibold tracking-wide uppercase text-sm">Nosotros</span>
+      <h2 data-i18n="nosotros_title" class="mt-3 text-3xl md:text-4xl font-extrabold">Ingeniería y software con propósito</h2>
+      <p data-i18n="nosotros_subtitle" class="mt-4 text-slate-400">Más de una década conectando el mundo eléctrico e industrial con el desarrollo de software.</p>
+    </div>
+
+    <!-- Misión -->
+    <div class="grid md:grid-cols-2 gap-12 items-center mb-24">
+      <div class="order-2 md:order-1">
+        <span data-i18n="mission_label" class="text-accent-500 font-semibold text-sm uppercase tracking-wide">Nuestra Misión</span>
+        <h3 data-i18n="mission_title" class="mt-2 text-2xl md:text-3xl font-bold">Impulsar la Industria 4.0 con soluciones confiables</h3>
+        <p data-i18n="mission_text" class="mt-4 text-slate-300 leading-relaxed">
+          Diseñar, implementar y mantener soluciones de automatización industrial y software a la medida que incrementen la eficiencia,
+          seguridad y competitividad de nuestros clientes, integrando control (PLC), tableros eléctricos, sensórica y desarrollo de software
+          en una sola propuesta de valor.
+        </p>
+      </div>
+      <div class="order-1 md:order-2 h-64 md:h-80 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 border border-white/10 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-brand-300/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Valores -->
+    <div>
+      <div class="text-center mb-12">
+        <span data-i18n="values_label" class="text-accent-500 font-semibold text-sm uppercase tracking-wide">Nuestros Valores</span>
+        <h3 data-i18n="values_title" class="mt-2 text-2xl md:text-3xl font-bold">Los principios que nos guían</h3>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+          <div class="h-11 w-11 rounded-lg bg-brand-600/20 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h4 data-i18n="value1_title" class="font-bold mb-2">Calidad</h4>
+          <p data-i18n="value1_desc" class="text-sm text-slate-400">Cada proyecto se ejecuta bajo estándares técnicos rigurosos y control de calidad.</p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+          <div class="h-11 w-11 rounded-lg bg-brand-600/20 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+          </div>
+          <h4 data-i18n="value2_title" class="font-bold mb-2">Integridad</h4>
+          <p data-i18n="value2_desc" class="text-sm text-slate-400">Transparencia y honestidad en cada propuesta, cotización y entrega.</p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+          <div class="h-11 w-11 rounded-lg bg-brand-600/20 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          </div>
+          <h4 data-i18n="value3_title" class="font-bold mb-2">Innovación</h4>
+          <p data-i18n="value3_desc" class="text-sm text-slate-400">Adoptamos tecnología de vanguardia para resolver retos industriales reales.</p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+          <div class="h-11 w-11 rounded-lg bg-brand-600/20 flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-4a4 4 0 100-8 4 4 0 000 8zm6 4a4 4 0 10-8 0" /></svg>
+          </div>
+          <h4 data-i18n="value4_title" class="font-bold mb-2">Compromiso</h4>
+          <p data-i18n="value4_desc" class="text-sm text-slate-400">Acompañamos a nuestros clientes antes, durante y después de cada proyecto.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORES -->
+<section id="sectores" class="py-20 md:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span data-i18n="sectors_label" class="text-accent-600 font-semibold tracking-wide uppercase text-sm">Sectores</span>
+      <h2 data-i18n="sectors_title" class="mt-3 text-3xl md:text-4xl font-extrabold text-slate-900">Industrias a las que servimos</h2>
+      <p data-i18n="sectors_subtitle" class="mt-4 text-slate-600">Soluciones de automatización y software adaptadas a las necesidades específicas de cada sector.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Automotriz -->
+      <div class="group relative h-80 rounded-2xl overflow-hidden border border-slate-200">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-950 to-slate-900 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-28 w-28 text-white/15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 100 4 2 2 0 000-4zm14 0a2 2 0 100 4 2 2 0 000-4zM5 17l1.5-6.5A2 2 0 018.44 9h7.12a2 2 0 011.94 1.5L19 17M5 17V9a1 1 0 011-1h1m11 9V9a1 1 0 00-1-1h-1" /></svg>
+        </div>
+        <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80" onerror="this.style.display='none'" alt="Automotriz" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/10"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-6">
+          <h3 data-i18n="sector1_title" class="text-xl font-bold text-white mb-2">Automotriz</h3>
+          <p data-i18n="sector1_desc" class="text-sm text-slate-200 leading-relaxed">Automatizamos líneas de ensamble y soldadura, integrando PLC, robótica y sistemas de control que elevan la productividad y trazabilidad de tu planta automotriz.</p>
+        </div>
+      </div>
+
+      <!-- Cerámica y Construcción -->
+      <div class="group relative h-80 rounded-2xl overflow-hidden border border-slate-200">
+        <div class="absolute inset-0 bg-gradient-to-br from-amber-800 to-slate-900 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-28 w-28 text-white/15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 12h.01M15 12h.01M9 8h.01M15 8h.01" /></svg>
+        </div>
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" onerror="this.style.display='none'" alt="Cerámica y Construcción" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/10"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-6">
+          <h3 data-i18n="sector2_title" class="text-xl font-bold text-white mb-2">Cerámica y Construcción</h3>
+          <p data-i18n="sector2_desc" class="text-sm text-slate-200 leading-relaxed">Optimizamos procesos de producción cerámica y obra civil con control de hornos, dosificación automatizada y monitoreo remoto de maquinaria pesada.</p>
+        </div>
+      </div>
+
+      <!-- Metal Mecánico -->
+      <div class="group relative h-80 rounded-2xl overflow-hidden border border-slate-200">
+        <div class="absolute inset-0 bg-gradient-to-br from-zinc-700 to-slate-900 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-28 w-28 text-white/15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" /></svg>
+        </div>
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" onerror="this.style.display='none'" alt="Metal Mecánico" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/10"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-6">
+          <h3 data-i18n="sector3_title" class="text-xl font-bold text-white mb-2">Metal Mecánico</h3>
+          <p data-i18n="sector3_desc" class="text-sm text-slate-200 leading-relaxed">Diseñamos tableros de control, integramos sensores y desarrollamos software para maquinado CNC, prensas y líneas de producción metalmecánica.</p>
+        </div>
+      </div>
+
+      <!-- Minería -->
+      <div class="group relative h-80 rounded-2xl overflow-hidden border border-slate-200">
+        <div class="absolute inset-0 bg-gradient-to-br from-stone-700 to-slate-900 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-28 w-28 text-white/15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20L9 8l4 6 3-4 5 10H3z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 8l1.5-3M14 10l1.8-3.2" /></svg>
+        </div>
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80" onerror="this.style.display='none'" alt="Minería" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/10"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-6">
+          <h3 data-i18n="sector4_title" class="text-xl font-bold text-white mb-2">Minería</h3>
+          <p data-i18n="sector4_desc" class="text-sm text-slate-200 leading-relaxed">Implementamos telemetría, sensores de seguridad y sistemas SCADA para monitorear equipos, procesos de extracción y condiciones ambientales en sitio.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS / TECNOLOGÍAS -->
+<section id="marcas" class="py-16 md:py-20 bg-slate-50 border-y border-slate-200">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span data-i18n="brands_label" class="text-brand-600 font-semibold tracking-wide uppercase text-sm">Aliados Tecnológicos</span>
+      <h2 data-i18n="brands_title" class="mt-3 text-2xl md:text-3xl font-extrabold text-slate-900">Marcas y tecnologías con las que trabajamos</h2>
+      <p data-i18n="brands_subtitle" class="mt-4 text-slate-600">Integramos y damos soporte a las principales plataformas de la industria.</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+
+      <!-- Siemens -->
+      <div class="flex items-center justify-center h-28 rounded-2xl border border-slate-200 bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all">
+        <span class="text-2xl font-extrabold tracking-tight" style="color:#009999;">SIEMENS</span>
+      </div>
+
+      <!-- Allen-Bradley -->
+      <div class="flex items-center justify-center h-28 rounded-2xl border border-slate-200 bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all px-3">
+        <span class="text-xl font-extrabold tracking-tight text-center leading-tight" style="color:#CC0000;">Allen-Bradley</span>
+      </div>
+
+      <!-- Mitsubishi Electric -->
+      <div class="flex flex-col items-center justify-center h-28 gap-2 rounded-2xl border border-slate-200 bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all">
+        <div class="flex items-center -space-x-0.5">
+          <span class="mitsubishi-diamond"></span>
+          <span class="mitsubishi-diamond"></span>
+          <span class="mitsubishi-diamond"></span>
+        </div>
+        <span class="text-xs font-bold tracking-wide" style="color:#E60012;">MITSUBISHI ELECTRIC</span>
+      </div>
+
+      <!-- Microsoft -->
+      <div class="flex items-center justify-center gap-2.5 h-28 rounded-2xl border border-slate-200 bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all">
+        <div class="grid grid-cols-2 gap-0.5">
+          <span class="h-3.5 w-3.5" style="background:#F25022;"></span>
+          <span class="h-3.5 w-3.5" style="background:#7FBA00;"></span>
+          <span class="h-3.5 w-3.5" style="background:#00A4EF;"></span>
+          <span class="h-3.5 w-3.5" style="background:#FFB900;"></span>
+        </div>
+        <span class="text-lg font-semibold text-slate-700">Microsoft</span>
+      </div>
+
+      <!-- AWS -->
+      <div class="flex items-center justify-center h-28 rounded-2xl border border-slate-200 bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all">
+        <span class="text-2xl font-extrabold tracking-tight lowercase" style="color:#FF9900;">aws</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="py-20 md:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span data-i18n="contacto_label" class="text-accent-600 font-semibold tracking-wide uppercase text-sm">Contáctanos</span>
+      <h2 data-i18n="contacto_title" class="mt-3 text-3xl md:text-4xl font-extrabold text-slate-900">Cuéntanos sobre tu proyecto</h2>
+      <p data-i18n="contacto_subtitle" class="mt-4 text-slate-600">Escríbenos y un especialista se pondrá en contacto contigo a la brevedad.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-12">
+
+      <!-- Info -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="flex items-start gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="h-12 w-12 shrink-0 rounded-xl bg-brand-600 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+          </div>
+          <div>
+            <h4 data-i18n="contact_phone_title" class="font-bold text-slate-900">Teléfono</h4>
+            <p class="text-slate-600 mt-1">+52 (55) 1234 5678</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="h-12 w-12 shrink-0 rounded-xl bg-brand-600 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          </div>
+          <div>
+            <h4 data-i18n="contact_email_title" class="font-bold text-slate-900">Correo</h4>
+            <p class="text-slate-600 mt-1">contacto@industriatech.mx</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="h-12 w-12 shrink-0 rounded-xl bg-brand-600 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          </div>
+          <div>
+            <h4 data-i18n="contact_location_title" class="font-bold text-slate-900">Ubicación</h4>
+            <p data-i18n="contact_location_value" class="text-slate-600 mt-1">Zona Industrial, México</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form
+        action="mailto:contacto@industriatech.mx"
+        method="post"
+        enctype="text/plain"
+        class="lg:col-span-3 p-8 rounded-2xl border border-slate-200 bg-slate-50 space-y-5"
+      >
+        <div>
+          <label for="nombre" data-i18n="form_label_name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nombre</label>
+          <input type="text" id="nombre" name="Nombre" required
+            class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent">
+        </div>
+        <div>
+          <label for="correo" data-i18n="form_label_email" class="block text-sm font-semibold text-slate-700 mb-1.5">Correo electrónico</label>
+          <input type="email" id="correo" name="Correo" required
+            class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent">
+        </div>
+        <div>
+          <label for="mensaje" data-i18n="form_label_message" class="block text-sm font-semibold text-slate-700 mb-1.5">¿Qué necesitas?</label>
+          <textarea id="mensaje" name="Mensaje" rows="5" required
+            data-i18n-placeholder="form_placeholder_message"
+            placeholder="Cuéntanos brevemente qué proyecto o problema quieres resolver..."
+            class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none"></textarea>
+        </div>
+        <button type="submit" data-i18n="form_button"
+          class="w-full bg-accent-500 hover:bg-accent-600 text-white font-semibold py-3.5 rounded-lg transition-colors shadow-lg shadow-accent-500/20">
+          Enviar mensaje
+        </button>
+        <p data-i18n="form_note" class="text-xs text-slate-500 text-center">Al enviar, se abrirá tu cliente de correo predeterminado con el mensaje listo para enviar.</p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-950 text-slate-400 py-10 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+    <p class="text-sm">© <span id="year"></span> IndustriaTech. <span data-i18n="footer_rights">Todos los derechos reservados.</span></p>
+    <p data-i18n="footer_tagline" class="text-sm">Automatización Industrial · Software a la Medida</p>
+  </div>
+</footer>
+
+<script>
+  const translations = {
+    es: {
+      nav_home: "Home",
+      nav_nosotros: "Nosotros",
+      nav_sectores: "Sectores",
+      nav_contacto: "Contáctanos",
+      hero_badge: "Automatización · PLC · Software Industrial",
+      hero_title_1: "Transformamos la Ingeniería Industrial con",
+      hero_title_2: "Soluciones Digitales de Vanguardia",
+      hero_subtitle_bold: "Del PLC al Cloud: Control, Eficiencia y Desarrollo de Software para la Industria 4.0.",
+      hero_subtitle_normal: "Trabajamos con la industria manufacturera, logística y más...",
+      hero_cta_primary: "Solicita una Cotización",
+      hero_cta_secondary: "Conócenos",
+      services_label: "Nuestros Servicios",
+      services_title: "Soluciones integrales para tu operación",
+      services_subtitle: "Integramos hardware y software para llevar tus procesos a la Industria 4.0.",
+      service1_title: "Soluciones Industriales y PLC",
+      service1_desc: "Programación de PLC, diseño y construcción de tableros eléctricos de control y fuerza, bajo normativa y estándares de seguridad.",
+      service2_title: "Software a la Medida",
+      service2_desc: "Diseño y desarrollo de sistemas web, SCADA, dashboards y plataformas de monitoreo adaptadas a tus procesos.",
+      service3_title: "Apps Android & iOS",
+      service3_desc: "Aplicaciones móviles nativas e híbridas para supervisión remota, control de planta y trazabilidad en tiempo real.",
+      service4_title: "Sensores y Actuadores",
+      service4_desc: "Instalación, calibración e integración de sensores, actuadores y variadores de frecuencia para automatizar tu línea.",
+      service5_title: "IoT & Conectividad",
+      service5_desc: "Conectamos tu planta al Cloud: adquisición de datos en tiempo real, alertas y análisis remoto desde cualquier lugar.",
+      service6_title: "Mantenimiento y Soporte",
+      service6_desc: "Servicio preventivo y correctivo de sistemas de control, garantizando continuidad operativa de tu planta.",
+      nosotros_label: "Nosotros",
+      nosotros_title: "Ingeniería y software con propósito",
+      nosotros_subtitle: "Más de una década conectando el mundo eléctrico e industrial con el desarrollo de software.",
+      mission_label: "Nuestra Misión",
+      mission_title: "Impulsar la Industria 4.0 con soluciones confiables",
+      mission_text: "Diseñar, implementar y mantener soluciones de automatización industrial y software a la medida que incrementen la eficiencia, seguridad y competitividad de nuestros clientes, integrando control (PLC), tableros eléctricos, sensórica y desarrollo de software en una sola propuesta de valor.",
+      values_label: "Nuestros Valores",
+      values_title: "Los principios que nos guían",
+      value1_title: "Calidad",
+      value1_desc: "Cada proyecto se ejecuta bajo estándares técnicos rigurosos y control de calidad.",
+      value2_title: "Integridad",
+      value2_desc: "Transparencia y honestidad en cada propuesta, cotización y entrega.",
+      value3_title: "Innovación",
+      value3_desc: "Adoptamos tecnología de vanguardia para resolver retos industriales reales.",
+      value4_title: "Compromiso",
+      value4_desc: "Acompañamos a nuestros clientes antes, durante y después de cada proyecto.",
+      sectors_label: "Sectores",
+      sectors_title: "Industrias a las que servimos",
+      sectors_subtitle: "Soluciones de automatización y software adaptadas a las necesidades específicas de cada sector.",
+      sector1_title: "Automotriz",
+      sector1_desc: "Automatizamos líneas de ensamble y soldadura, integrando PLC, robótica y sistemas de control que elevan la productividad y trazabilidad de tu planta automotriz.",
+      sector2_title: "Cerámica y Construcción",
+      sector2_desc: "Optimizamos procesos de producción cerámica y obra civil con control de hornos, dosificación automatizada y monitoreo remoto de maquinaria pesada.",
+      sector3_title: "Metal Mecánico",
+      sector3_desc: "Diseñamos tableros de control, integramos sensores y desarrollamos software para maquinado CNC, prensas y líneas de producción metalmecánica.",
+      sector4_title: "Minería",
+      sector4_desc: "Implementamos telemetría, sensores de seguridad y sistemas SCADA para monitorear equipos, procesos de extracción y condiciones ambientales en sitio.",
+      brands_label: "Aliados Tecnológicos",
+      brands_title: "Marcas y tecnologías con las que trabajamos",
+      brands_subtitle: "Integramos y damos soporte a las principales plataformas de la industria.",
+      contacto_label: "Contáctanos",
+      contacto_title: "Cuéntanos sobre tu proyecto",
+      contacto_subtitle: "Escríbenos y un especialista se pondrá en contacto contigo a la brevedad.",
+      contact_phone_title: "Teléfono",
+      contact_email_title: "Correo",
+      contact_location_title: "Ubicación",
+      contact_location_value: "Zona Industrial, México",
+      form_label_name: "Nombre",
+      form_label_email: "Correo electrónico",
+      form_label_message: "¿Qué necesitas?",
+      form_placeholder_message: "Cuéntanos brevemente qué proyecto o problema quieres resolver...",
+      form_button: "Enviar mensaje",
+      form_note: "Al enviar, se abrirá tu cliente de correo predeterminado con el mensaje listo para enviar.",
+      footer_rights: "Todos los derechos reservados.",
+      footer_tagline: "Automatización Industrial · Software a la Medida"
+    },
+    en: {
+      nav_home: "Home",
+      nav_nosotros: "About Us",
+      nav_sectores: "Sectors",
+      nav_contacto: "Contact Us",
+      hero_badge: "Automation · PLC · Industrial Software",
+      hero_title_1: "We Transform Industrial Engineering with",
+      hero_title_2: "Cutting-Edge Digital Solutions",
+      hero_subtitle_bold: "From PLC to Cloud: Control, Efficiency and Software Development for Industry 4.0.",
+      hero_subtitle_normal: "We work with manufacturing, logistics and more industries...",
+      hero_cta_primary: "Request a Quote",
+      hero_cta_secondary: "Learn More",
+      services_label: "Our Services",
+      services_title: "Comprehensive Solutions for Your Operation",
+      services_subtitle: "We integrate hardware and software to bring your processes into Industry 4.0.",
+      service1_title: "Industrial & PLC Solutions",
+      service1_desc: "PLC programming, design and construction of control and power electrical panels, under regulatory and safety standards.",
+      service2_title: "Custom Software Development",
+      service2_desc: "Design and development of web systems, SCADA, dashboards and monitoring platforms tailored to your processes.",
+      service3_title: "Android & iOS Apps",
+      service3_desc: "Native and hybrid mobile applications for remote supervision, plant control and real-time traceability.",
+      service4_title: "Sensors & Actuators",
+      service4_desc: "Installation, calibration and integration of sensors, actuators and variable frequency drives to automate your line.",
+      service5_title: "IoT & Connectivity",
+      service5_desc: "We connect your plant to the Cloud: real-time data acquisition, alerts and remote analysis from anywhere.",
+      service6_title: "Maintenance & Support",
+      service6_desc: "Preventive and corrective maintenance of control systems, ensuring operational continuity for your plant.",
+      nosotros_label: "About Us",
+      nosotros_title: "Engineering and Software with Purpose",
+      nosotros_subtitle: "Over a decade connecting the electrical and industrial world with software development.",
+      mission_label: "Our Mission",
+      mission_title: "Driving Industry 4.0 with Reliable Solutions",
+      mission_text: "To design, implement and maintain industrial automation solutions and custom software that increase the efficiency, safety and competitiveness of our clients, integrating control (PLC), electrical panels, sensors and software development into a single value proposition.",
+      values_label: "Our Values",
+      values_title: "The Principles That Guide Us",
+      value1_title: "Quality",
+      value1_desc: "Every project is executed under rigorous technical standards and quality control.",
+      value2_title: "Integrity",
+      value2_desc: "Transparency and honesty in every proposal, quote and delivery.",
+      value3_title: "Innovation",
+      value3_desc: "We adopt cutting-edge technology to solve real industrial challenges.",
+      value4_title: "Commitment",
+      value4_desc: "We support our clients before, during and after every project.",
+      sectors_label: "Sectors",
+      sectors_title: "Industries We Serve",
+      sectors_subtitle: "Automation and software solutions tailored to the specific needs of each sector.",
+      sector1_title: "Automotive",
+      sector1_desc: "We automate assembly and welding lines, integrating PLCs, robotics and control systems that boost productivity and traceability on your automotive plant floor.",
+      sector2_title: "Ceramics & Construction",
+      sector2_desc: "We optimize ceramic production and civil works with kiln control, automated dosing and remote monitoring of heavy machinery.",
+      sector3_title: "Metal-Mechanic",
+      sector3_desc: "We design control panels, integrate sensors and develop software for CNC machining, presses and metal-mechanic production lines.",
+      sector4_title: "Mining",
+      sector4_desc: "We implement telemetry, safety sensors and SCADA systems to monitor equipment, extraction processes and on-site environmental conditions.",
+      brands_label: "Technology Partners",
+      brands_title: "Brands and technologies we work with",
+      brands_subtitle: "We integrate and support leading industry platforms.",
+      contacto_label: "Contact Us",
+      contacto_title: "Tell Us About Your Project",
+      contacto_subtitle: "Write to us and a specialist will contact you shortly.",
+      contact_phone_title: "Phone",
+      contact_email_title: "Email",
+      contact_location_title: "Location",
+      contact_location_value: "Industrial Zone, Mexico",
+      form_label_name: "Name",
+      form_label_email: "Email Address",
+      form_label_message: "What Do You Need?",
+      form_placeholder_message: "Briefly tell us about the project or problem you want to solve...",
+      form_button: "Send Message",
+      form_note: "Upon submitting, your default email client will open with the message ready to send.",
+      footer_rights: "All rights reserved.",
+      footer_tagline: "Industrial Automation · Custom Software"
+    },
+    ja: {
+      nav_home: "ホーム",
+      nav_nosotros: "私たちについて",
+      nav_sectores: "業界",
+      nav_contacto: "お問い合わせ",
+      hero_badge: "自動化・PLC・産業用ソフトウェア",
+      hero_title_1: "産業エンジニアリングを変革する、",
+      hero_title_2: "最先端のデジタルソリューション",
+      hero_subtitle_bold: "PLCからクラウドへ:インダストリー4.0のための制御、効率化、ソフトウェア開発。",
+      hero_subtitle_normal: "製造業、物流業など幅広い産業に対応しています。",
+      hero_cta_primary: "見積もりを依頼する",
+      hero_cta_secondary: "詳しく見る",
+      services_label: "サービス内容",
+      services_title: "貴社の業務に最適な総合ソリューション",
+      services_subtitle: "ハードウェアとソフトウェアを統合し、貴社のプロセスをインダストリー4.0へ導きます。",
+      service1_title: "産業用・PLCソリューション",
+      service1_desc: "PLCプログラミング、規格や安全基準に準拠した制御盤・動力盤の設計・製作。",
+      service2_title: "オーダーメイドソフトウェア開発",
+      service2_desc: "貴社のプロセスに合わせたWebシステム、SCADA、ダッシュボード、監視プラットフォームの設計・開発。",
+      service3_title: "Android・iOSアプリ",
+      service3_desc: "遠隔監視、プラント制御、リアルタイムトレーサビリティのためのネイティブ・ハイブリッドモバイルアプリ。",
+      service4_title: "センサー・アクチュエーター",
+      service4_desc: "生産ラインを自動化するためのセンサー、アクチュエーター、インバーターの設置・校正・統合。",
+      service5_title: "IoT・接続性",
+      service5_desc: "貴社のプラントをクラウドに接続:リアルタイムデータ収集、アラート、どこからでも可能な遠隔分析。",
+      service6_title: "メンテナンス・サポート",
+      service6_desc: "制御システムの予防保全・是正保全により、プラントの継続稼働を保証します。",
+      nosotros_label: "私たちについて",
+      nosotros_title: "目的を持ったエンジニアリングとソフトウェア",
+      nosotros_subtitle: "電気・産業の世界とソフトウェア開発を10年以上にわたり結びつけてきました。",
+      mission_label: "私たちの使命",
+      mission_title: "信頼性の高いソリューションでインダストリー4.0を推進する",
+      mission_text: "PLC制御、電気盤、センサー技術、ソフトウェア開発を一つの価値提案として統合し、お客様の効率性、安全性、競争力を高める産業自動化ソリューションとオーダーメイドソフトウェアを設計・導入・保守します。",
+      values_label: "私たちの価値観",
+      values_title: "私たちを導く原則",
+      value1_title: "品質",
+      value1_desc: "すべてのプロジェクトは厳格な技術基準と品質管理のもとで実施されます。",
+      value2_title: "誠実さ",
+      value2_desc: "すべての提案、見積もり、納品において透明性と誠実さを重視します。",
+      value3_title: "革新",
+      value3_desc: "実際の産業課題を解決するために最先端技術を採用しています。",
+      value4_title: "献身",
+      value4_desc: "プロジェクトの前・中・後を通じてお客様をサポートします。",
+      sectors_label: "対応業種",
+      sectors_title: "私たちがサポートする業界",
+      sectors_subtitle: "各業界特有のニーズに合わせた自動化・ソフトウェアソリューション。",
+      sector1_title: "自動車",
+      sector1_desc: "PLC、ロボティクス、制御システムを統合し、組立・溶接ラインを自動化。自動車工場の生産性とトレーサビリティを向上させます。",
+      sector2_title: "セラミック・建設",
+      sector2_desc: "窯の制御、自動計量、重機の遠隔監視により、セラミック生産と建設現場のプロセスを最適化します。",
+      sector3_title: "金属加工",
+      sector3_desc: "制御盤の設計、センサーの統合、CNC加工・プレス・金属加工ラインのためのソフトウェア開発を行います。",
+      sector4_title: "鉱業",
+      sector4_desc: "テレメトリー、安全センサー、SCADAシステムを導入し、設備、採掘プロセス、現場の環境条件を監視します。",
+      brands_label: "技術パートナー",
+      brands_title: "取り扱いブランド・技術",
+      brands_subtitle: "業界をリードするプラットフォームを統合・サポートします。",
+      contacto_label: "お問い合わせ",
+      contacto_title: "プロジェクトについて教えてください",
+      contacto_subtitle: "お問い合わせいただければ、専門スタッフが速やかにご連絡いたします。",
+      contact_phone_title: "電話番号",
+      contact_email_title: "メール",
+      contact_location_title: "所在地",
+      contact_location_value: "メキシコ、工業団地",
+      form_label_name: "お名前",
+      form_label_email: "メールアドレス",
+      form_label_message: "ご要望内容",
+      form_placeholder_message: "解決したいプロジェクトや課題について簡単にお聞かせください…",
+      form_button: "メッセージを送信",
+      form_note: "送信すると、既定のメールクライアントが開き、メッセージが送信可能な状態で表示されます。",
+      footer_rights: "全著作権所有。",
+      footer_tagline: "産業オートメーション・オーダーメイドソフトウェア"
+    },
+    ko: {
+      nav_home: "홈",
+      nav_nosotros: "회사 소개",
+      nav_sectores: "산업 분야",
+      nav_contacto: "문의하기",
+      hero_badge: "자동화 · PLC · 산업용 소프트웨어",
+      hero_title_1: "우리는 산업 공학을 혁신합니다,",
+      hero_title_2: "최첨단 디지털 솔루션으로",
+      hero_subtitle_bold: "PLC에서 클라우드까지: 인더스트리 4.0을 위한 제어, 효율성 및 소프트웨어 개발.",
+      hero_subtitle_normal: "제조업, 물류 등 다양한 산업 분야와 함께합니다...",
+      hero_cta_primary: "견적 요청하기",
+      hero_cta_secondary: "더 알아보기",
+      services_label: "제공 서비스",
+      services_title: "귀사의 운영을 위한 종합 솔루션",
+      services_subtitle: "하드웨어와 소프트웨어를 통합하여 귀사의 공정을 인더스트리 4.0으로 이끕니다.",
+      service1_title: "산업 및 PLC 솔루션",
+      service1_desc: "PLC 프로그래밍, 규정 및 안전 기준에 따른 제어반 및 동력반 설계 및 제작.",
+      service2_title: "맞춤형 소프트웨어 개발",
+      service2_desc: "귀사의 공정에 맞춘 웹 시스템, SCADA, 대시보드 및 모니터링 플랫폼 설계 및 개발.",
+      service3_title: "안드로이드 및 iOS 앱",
+      service3_desc: "원격 감시, 공장 제어 및 실시간 추적을 위한 네이티브 및 하이브리드 모바일 애플리케이션.",
+      service4_title: "센서 및 액추에이터",
+      service4_desc: "생산 라인 자동화를 위한 센서, 액추에이터 및 인버터 설치, 교정 및 통합.",
+      service5_title: "IoT 및 연결성",
+      service5_desc: "귀사의 공장을 클라우드에 연결합니다: 실시간 데이터 수집, 알림 및 어디서나 가능한 원격 분석.",
+      service6_title: "유지보수 및 지원",
+      service6_desc: "제어 시스템의 예방 및 수리 유지보수로 공장의 운영 연속성을 보장합니다.",
+      nosotros_label: "회사 소개",
+      nosotros_title: "목적이 있는 엔지니어링과 소프트웨어",
+      nosotros_subtitle: "10년 이상 전기 및 산업 분야와 소프트웨어 개발을 연결해 왔습니다.",
+      mission_label: "우리의 사명",
+      mission_title: "신뢰할 수 있는 솔루션으로 인더스트리 4.0을 추진합니다",
+      mission_text: "PLC 제어, 전기 패널, 센서 기술 및 소프트웨어 개발을 하나의 가치 제안으로 통합하여 고객의 효율성, 안전성 및 경쟁력을 높이는 산업 자동화 솔루션과 맞춤형 소프트웨어를 설계, 구현 및 유지보수합니다.",
+      values_label: "우리의 가치",
+      values_title: "우리를 이끄는 원칙",
+      value1_title: "품질",
+      value1_desc: "모든 프로젝트는 엄격한 기술 표준과 품질 관리 하에 수행됩니다.",
+      value2_title: "정직성",
+      value2_desc: "모든 제안, 견적 및 납품에서 투명성과 정직성을 유지합니다.",
+      value3_title: "혁신",
+      value3_desc: "실제 산업 문제를 해결하기 위해 최첨단 기술을 도입합니다.",
+      value4_title: "헌신",
+      value4_desc: "프로젝트 전, 중, 후에 걸쳐 고객을 지원합니다.",
+      sectors_label: "산업 분야",
+      sectors_title: "우리가 지원하는 산업",
+      sectors_subtitle: "각 산업 분야의 특정 요구에 맞춘 자동화 및 소프트웨어 솔루션.",
+      sector1_title: "자동차",
+      sector1_desc: "PLC, 로보틱스 및 제어 시스템을 통합하여 조립 및 용접 라인을 자동화하고 자동차 공장의 생산성과 추적성을 향상시킵니다.",
+      sector2_title: "세라믹 및 건설",
+      sector2_desc: "가마 제어, 자동 계량 및 중장비 원격 모니터링을 통해 세라믹 생산 및 건설 공정을 최적화합니다.",
+      sector3_title: "금속 가공",
+      sector3_desc: "제어반 설계, 센서 통합 및 CNC 가공, 프레스, 금속 가공 라인을 위한 소프트웨어를 개발합니다.",
+      sector4_title: "광업",
+      sector4_desc: "원격 측정, 안전 센서 및 SCADA 시스템을 구축하여 장비, 채굴 공정 및 현장 환경 조건을 모니터링합니다.",
+      brands_label: "기술 파트너",
+      brands_title: "함께하는 브랜드 및 기술",
+      brands_subtitle: "업계 최고의 플랫폼을 통합하고 지원합니다.",
+      contacto_label: "문의하기",
+      contacto_title: "프로젝트에 대해 알려주세요",
+      contacto_subtitle: "문의하시면 전문가가 곧 연락드리겠습니다.",
+      contact_phone_title: "전화번호",
+      contact_email_title: "이메일",
+      contact_location_title: "위치",
+      contact_location_value: "멕시코 산업 단지",
+      form_label_name: "이름",
+      form_label_email: "이메일 주소",
+      form_label_message: "무엇이 필요하신가요?",
+      form_placeholder_message: "해결하고자 하는 프로젝트나 문제를 간략히 알려주세요...",
+      form_button: "메시지 보내기",
+      form_note: "제출하면 기본 이메일 클라이언트가 열리며 메시지가 전송 준비된 상태로 표시됩니다.",
+      footer_rights: "모든 권리 보유.",
+      footer_tagline: "산업 자동화 · 맞춤형 소프트웨어"
+    }
+  };
+
+  const langLabels = { es: "ES", en: "EN", ja: "JA", ko: "KO" };
+
+  function applyLanguage(lang) {
+    const dict = translations[lang] || translations.es;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) el.setAttribute('placeholder', dict[key]);
+    });
+    document.documentElement.lang = lang;
+    document.getElementById('lang-current').textContent = langLabels[lang];
+    document.getElementById('lang-current-mobile').textContent = langLabels[lang];
+    localStorage.setItem('site-lang', lang);
+  }
+
+  const savedLang = localStorage.getItem('site-lang');
+  const browserLang = (navigator.language || 'es').slice(0, 2);
+  const initialLang = translations[savedLang] ? savedLang : (translations[browserLang] ? browserLang : 'es');
+  applyLanguage(initialLang);
+
+  document.querySelectorAll('.lang-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.getAttribute('data-lang'));
+      document.getElementById('lang-dropdown').classList.add('hidden');
+      document.getElementById('lang-dropdown-mobile').classList.add('hidden');
+      document.getElementById('lang-dropdown-mobile').classList.remove('flex');
+    });
+  });
+
+  const langBtn = document.getElementById('lang-btn');
+  const langDropdown = document.getElementById('lang-dropdown');
+  langBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langDropdown.classList.toggle('hidden');
+  });
+
+  const langBtnMobile = document.getElementById('lang-btn-mobile');
+  const langDropdownMobile = document.getElementById('lang-dropdown-mobile');
+  langBtnMobile.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langDropdownMobile.classList.toggle('hidden');
+    langDropdownMobile.classList.toggle('flex');
+  });
+
+  document.addEventListener('click', () => {
+    langDropdown.classList.add('hidden');
+    langDropdownMobile.classList.add('hidden');
+    langDropdownMobile.classList.remove('flex');
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    mobileMenu.classList.toggle('hidden');
+    mobileMenu.classList.toggle('flex');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    mobileMenu.classList.remove('flex');
+  }));
+</script>
+
+</body>
+</html>
